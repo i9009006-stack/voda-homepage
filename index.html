@@ -295,7 +295,7 @@ p,li,dd,dt,.wnote{text-wrap:pretty}
     <div class="sub" data-k="ct_h"></div>
     <div class="cols">
       <div><p class="lead" data-k="ct_p"></p>
-      <div class="ctd"><a href="tel:+821020576196" id="ctph">010-2057-6196</a><a href="mailto:contact@voda.io.kr">contact@voda.io.kr</a></div></div>
+      <div class="ctd"><a href="mailto:contact@voda.io.kr">contact@voda.io.kr</a></div></div>
       <form class="form" id="form" novalidate>
         <div class="bar" id="bar"><i></i><i></i><i></i><i></i><i></i></div>
         <div id="fbody"></div>
@@ -308,7 +308,7 @@ p,li,dd,dt,.wnote{text-wrap:pretty}
 
 <style>
 @media(max-width:700px){.drill{top:auto;bottom:14px;right:auto;left:max(5vw,16px)}.hero .hcopy{padding-bottom:48px}}
-.ctd{margin-top:28px;display:flex;flex-direction:column;gap:10px}.ctd a{font:400 clamp(22px,2.6vw,30px) "Anton",sans-serif;letter-spacing:.03em;color:var(--ink);text-decoration:none;width:max-content;border-bottom:2px solid var(--ac);padding-bottom:3px}.ctd a+a{font-size:clamp(16px,1.6vw,20px);font-family:Inter,sans-serif;font-weight:600;border-color:#ffffff40}
+.ctd{margin-top:28px;display:flex;flex-direction:column;gap:10px}.ctd a{font:600 clamp(16px,1.6vw,20px) Inter,sans-serif;color:var(--ink);text-decoration:none;width:max-content;border-bottom:2px solid #ffffff40;padding-bottom:3px}
 .mailto{display:inline-block;font:400 clamp(20px,2.4vw,28px) "Anton",sans-serif;letter-spacing:.02em;color:var(--ink);border-bottom:2px solid var(--ac);padding-bottom:4px;text-decoration:none;word-break:break-all}
 footer{padding:40px max(5vw,16px) 110px;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
@@ -494,7 +494,7 @@ fetch("https://formsubmit.co/ajax/beb3aba132623048ebfdf0470c2a82cb",{method:"POS
 F.step++;drawForm();};
 
 // language
-function setLang(l){save();L=l;{const e=document.getElementById("ctph");if(e)e.textContent=l=="ko"?"010-2057-6196":"+82 10-2057-6196";}const r=document.documentElement;r.dataset.lang=l;r.lang={ko:"ko",ja:"ja",zh:"zh-CN",en:"en"}[l];
+function setLang(l){save();L=l;const r=document.documentElement;r.dataset.lang=l;r.lang={ko:"ko",ja:"ja",zh:"zh-CN",en:"en"}[l];
 document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l==l));
 try{localStorage.setItem("voda-lang",l)}catch(e){}render();if(window.vodaTick)window.vodaTick()}
 document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>setLang(b.dataset.l));
