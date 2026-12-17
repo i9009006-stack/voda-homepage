@@ -450,12 +450,12 @@ drawForm();route();
 let cur=-1;
 function route(){
 const m=location.hash.match(/^#work-(\d+)$/);const dt=$("dt");
-if(!m||m[1]<1||m[1]>WV){if(dt.classList.contains("open")){dt.classList.remove("open");document.body.style.overflow="";$("dreel").innerHTML=""}cur=-1;return}
+if(!m||m[1]<1||m[1]>WV){if(dt.classList.contains("open")){dt.classList.remove("open");document.body.style.overflow="";$("dreel").innerHTML="";window.HS&&HS.restore()}cur=-1;return}
 const i=m[1]-1,w=W[SET[L][i]],t=T[L];cur=i;
 $("dreel").innerHTML=w.vid?MED(w,true):MED(w,false)+`<span>▶ ${esc(t.d_reel)}</span>`;
 $("dno").textContent=no(i);$("dtype").textContent=w.k[L];$("dtitle").innerHTML=esc(w.t[L])+(w.u?`<small class="dsub">${esc(w.u[L])}</small>`:"");$("ddesc").textContent=w.d[L];
 $("dmeta").innerHTML=[[t.d_client,w.c[L]],[t.d_year,w.y],[t.d_type,w.k[L]],[t.d_role,t.role]].map(r=>`<dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd>`).join("");
-if(!dt.classList.contains("open")){dt.classList.add("open");document.body.style.overflow="hidden";dt.scrollTop=0;$("dclose").focus()}else dt.scrollTop=0;
+window.HS&&HS.duck();if(!dt.classList.contains("open")){dt.classList.add("open");document.body.style.overflow="hidden";dt.scrollTop=0;$("dclose").focus()}else dt.scrollTop=0;
 }
 window.addEventListener("hashchange",route);
 $("dclose").onclick=()=>{location.hash="work"};
@@ -514,7 +514,10 @@ const first=e=>{if(user)return;if(e&&e.target&&b.contains(e.target))return;user=
 const evs=["pointerdown","mousedown","click","keydown","touchend"];const off=()=>{evs.forEach(e=>removeEventListener(e,first,true));removeEventListener("scroll",tryScroll);removeEventListener("wheel",tryScroll)};
 const tryScroll=()=>{if(user)return;const ua=navigator.userActivation;if(ua&&!ua.hasBeenActive)return;first()};
 const on_=()=>{evs.forEach(e=>addEventListener(e,first,true));addEventListener("scroll",tryScroll,{passive:true});addEventListener("wheel",tryScroll,{passive:true})};on_();
-b.addEventListener("click",e=>{e.stopPropagation();if(!user){user=true;off();set(true);return}set(v.muted)});
+const mOthers=()=>document.querySelectorAll("video").forEach(x=>{if(x!==v)x.muted=true});
+b.addEventListener("click",e=>{e.stopPropagation();if(!user){user=true;off();set(true);mOthers();return}const on=v.muted;set(on);if(on)mOthers()});
+let ducked=false,wasOn=false;
+window.HS={duck(){if(ducked)return;ducked=true;wasOn=!v.muted;v.muted=true;b.classList.remove("on")},restore(){if(!ducked)return;ducked=false;if(wasOn)set(true)}};
 })();
 </script>
 <script>
