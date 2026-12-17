@@ -10,7 +10,8 @@
 <meta property="og:title" content="VODA | 영상 제작 스튜디오">
 <meta property="og:description" content="기업·기관 홍보 영상 · 행사 오프닝 · AI 시네마틱 · 3D. 기획부터 촬영·편집까지 한 사람이 책임집니다.">
 <meta property="og:url" content="https://voda.io.kr/">
-<meta property="og:image" content="https://voda.io.kr/og.jpg">
+<meta property="og:image" content="http://voda.io.kr/og.jpg">
+<meta property="og:image:secure_url" content="https://voda.io.kr/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -488,7 +489,7 @@ if(F.step==2&&(!F.name.trim()||!/\S+@\S+\.\S+/.test(F.mail)))return $("err").tex
 if(F.step==4){const t=T[L];const nx=$("next");if(nx.disabled)return;nx.disabled=true;
 const body={_subject:"[VODA 홈페이지 문의] "+F.name+(F.co?" / "+F.co:""),_template:"table",_captcha:"false",_replyto:F.mail,
 "이름":F.name,"회사":F.co,"이메일":F.mail,"영상 종류":F.type.map(i=>T.ko.q1o[i]).join(", "),"필요 시기":T.ko.q2o[F.when]||"","내용":F.msg,"언어":L};
-fetch("https://formsubmit.co/ajax/contact@voda.io.kr",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(body)})
+fetch("https://formsubmit.co/ajax/beb3aba132623048ebfdf0470c2a82cb",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(body)})
 .then(r=>{if(!r.ok)throw 0;return r.json()}).then(()=>{nx.disabled=false;F.step=5;drawForm()}).catch(()=>{nx.disabled=false;$("err").textContent=t.err_send});return}
 F.step++;drawForm();};
 
