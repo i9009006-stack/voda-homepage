@@ -124,7 +124,7 @@ p,li,dd,dt,.wnote{text-wrap:pretty}
 .ttl .car.off{opacity:0}
 .snd{position:absolute;top:40px;right:50px;z-index:4;pointer-events:auto;display:flex;align-items:center;gap:10px;height:30px;padding:0 10px;background:#000000a6;border:1px solid #ffffff55;border-radius:3px;color:#fff;cursor:pointer;font:700 13px "Inter",sans-serif;letter-spacing:.14em;box-sizing:border-box}
 .snd b{font-weight:700}.snd canvas{flex:1;height:18px;min-width:30px;display:block}
-.vf .rec,.vf .snd{position:fixed;z-index:21}.vf .rec{top:calc(clamp(70px,9vh,96px) + 14px);pointer-events:none;text-shadow:0 1px 6px #000a}.vf .snd{top:calc(clamp(70px,9vh,96px) + 40px)}
+.rec .rl{font-weight:700;letter-spacing:.08em}.vf .rec,.vf .snd{position:fixed;z-index:21}.vf .rec{top:calc(clamp(70px,9vh,96px) + 14px);pointer-events:none;text-shadow:0 1px 6px #000a}.vf .snd{top:calc(clamp(70px,9vh,96px) + 40px)}
 @media(max-width:600px){.vf .rec{top:calc(clamp(70px,9vh,96px) + 12px)}.vf .snd{top:calc(clamp(70px,9vh,96px) + 36px)}}
 .snd:not(.on){animation:blink 1.6s ease-in-out infinite}.snd.on{border-color:var(--ac)}
 @keyframes blink{50%{opacity:.5}}
@@ -147,7 +147,7 @@ p,li,dd,dt,.wnote{text-wrap:pretty}
 <section class="hero" id="top">
   <video class="scene" id="hvid" src="hero.mp4" poster="hero_bw.jpg" autoplay muted loop playsinline aria-hidden="true"></video><div class="shade"></div>
   <h1 class="ttl" aria-label="Everything becomes film."><span class="bx r" id="tw"><span id="twt">everything</span><i class="car"></i></span><span class="bx w">becomes</span><span class="bx r">film.</span></h1>
-  <div class="vf"><span class="rec"><span class="tc" id="tc">12:05:18:30:00</span></span><button class="snd" id="snd" aria-label="Sound"><b>SOUND</b><canvas id="sndw" width="120" height="36"></canvas></button></div>
+  <div class="vf"><span class="rec"><b class="rl">REC</b><span class="tc" id="tc">18:30:00</span></span><button class="snd" id="snd" aria-label="Sound"><b>SOUND</b><canvas id="sndw" width="120" height="36"></canvas></button></div>
   <div class="tate"><span data-k="tate">映像は、余白で語る。</span><br><span class="seal">映</span></div>
   <div class="zhmark" aria-hidden="true">影</div>
     <div class="hcopy">
@@ -434,7 +434,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const no=i=>"VODA / "+String(i+1).padStart(3,"0");
 
 const TZ={ko:"Asia/Seoul",ja:"Asia/Tokyo",zh:"Asia/Shanghai",en:"America/New_York"};
-{const tc=$("tc");const tick=()=>{try{const p={};new Intl.DateTimeFormat("en-GB",{timeZone:TZ[L],month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"}).formatToParts(new Date()).forEach(x=>p[x.type]=x.value);tc.textContent=`${p.month}:${p.day}:${p.hour}:${p.minute}:${p.second}`}catch(e){}};tick();setInterval(tick,1000);window.vodaTick=tick;}
+{const tc=$("tc");const tick=()=>{try{const p={};new Intl.DateTimeFormat("en-GB",{timeZone:TZ[L],month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"}).formatToParts(new Date()).forEach(x=>p[x.type]=x.value);tc.textContent=`${p.hour}:${p.minute}:${p.second}`}catch(e){}};tick();setInterval(tick,1000);window.vodaTick=tick;}
 
 const BR=x=>x.replace(/([.!?]) +/g,"$1\n").replace(/([。！？])(?=\S)/g,"$1\n");
 function render(){
