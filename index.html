@@ -563,5 +563,13 @@ if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;let tk=0;
 const up=()=>{tk=0;const r=b.getBoundingClientRect(),vh=innerHeight;let p=(vh-r.top)/(vh+r.height);p=Math.max(0,Math.min(1,p));
 im.style.setProperty("--py",((.5-p)*r.height*.08).toFixed(1)+"px");im.style.setProperty("--sc",(1.04-.04*p).toFixed(3))};
 addEventListener("scroll",()=>{if(!tk)tk=requestAnimationFrame(up)},{passive:true});addEventListener("resize",up);up()})();</script>
+<script type="text/javascript" src="https://wcs.pstatic.net/wcslog.js"></script>
+<script type="text/javascript">
+if(!wcs_add) var wcs_add = {};
+wcs_add["wa"] = "91e95cdf935a38";
+if(window.wcs) {
+wcs_do();
+}
+</script>
 </body>
 </html>
