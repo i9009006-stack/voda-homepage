@@ -509,11 +509,11 @@ setLang(start);
 
 <script>
 (()=>{const v=document.getElementById("hvid"),b=document.getElementById("snd");if(!v||!b)return;let user=false;
-const set=on=>{v.muted=!on;b.classList.toggle("on",on);if(on){v.volume=.8;v.play().catch(()=>{set(false)})}};
-const first=()=>{if(user)return;user=true;set(true);off()};
+const set=on=>{v.muted=!on;b.classList.toggle("on",on);if(on){v.volume=.8;v.play().catch(()=>{v.muted=true;b.classList.remove("on");user=false;on_()})}};
+const first=e=>{if(user)return;if(e&&e.target&&b.contains(e.target))return;user=true;set(true);off()};
 const evs=["pointerdown","mousedown","click","keydown","touchend"];const off=()=>{evs.forEach(e=>removeEventListener(e,first,true));removeEventListener("scroll",tryScroll);removeEventListener("wheel",tryScroll)};
-const tryScroll=()=>{if(user)return;v.muted=false;v.play().then(()=>{if(!v.muted){user=true;b.classList.add("on");off()}}).catch(()=>{v.muted=true;v.play().catch(()=>{})})};
-evs.forEach(e=>addEventListener(e,first,true));addEventListener("scroll",tryScroll,{passive:true});addEventListener("wheel",tryScroll,{passive:true});
+const tryScroll=()=>{if(user)return;const ua=navigator.userActivation;if(ua&&!ua.hasBeenActive)return;first()};
+const on_=()=>{evs.forEach(e=>addEventListener(e,first,true));addEventListener("scroll",tryScroll,{passive:true});addEventListener("wheel",tryScroll,{passive:true})};on_();
 b.addEventListener("click",e=>{e.stopPropagation();if(!user){user=true;off();set(true);return}set(v.muted)});
 })();
 </script>
