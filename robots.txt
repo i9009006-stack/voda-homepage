@@ -1,4 +1,18 @@
 User-agent: *
 Allow: /
 
+# AI 검색 수집 허용
+User-agent: GPTBot
+Allow: /
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: Google-Extended
+Allow: /
+User-agent: Yeti
+Allow: /
+
 Sitemap: https://voda.io.kr/sitemap.xml

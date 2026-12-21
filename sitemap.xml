@@ -1,4 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://voda.io.kr/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://voda.io.kr/</loc><lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://voda.io.kr/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://voda.io.kr/?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://voda.io.kr/?lang=zh"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://voda.io.kr/?lang=en"/>
+  </url>
+  <url><loc>https://voda.io.kr/?lang=ja</loc><lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://voda.io.kr/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://voda.io.kr/?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://voda.io.kr/?lang=zh"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://voda.io.kr/?lang=en"/>
+  </url>
+  <url><loc>https://voda.io.kr/?lang=zh</loc><lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://voda.io.kr/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://voda.io.kr/?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://voda.io.kr/?lang=zh"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://voda.io.kr/?lang=en"/>
+  </url>
+  <url><loc>https://voda.io.kr/?lang=en</loc><lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://voda.io.kr/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://voda.io.kr/?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://voda.io.kr/?lang=zh"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://voda.io.kr/?lang=en"/>
+  </url>
 </urlset>
